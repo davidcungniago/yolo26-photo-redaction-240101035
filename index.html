@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periksa Foto</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#e8f0fd;background:#101929;color-scheme:dark}
+body{margin:0}main{max-width:1130px;margin:auto;padding:38px 24px}
+header{display:flex;align-items:start;justify-content:space-between;gap:16px}h1{font-size:clamp(35px,6vw,60px);letter-spacing:-.06em;margin:0}p{color:#a6b7ce;line-height:1.5}
+#model{font-size:13px;color:#92efcb;background:#17332f;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:16px 0}
+button,.choose{font:inherit;font-weight:650;border:1px solid #46607b;background:#1a2940;color:#edf5ff;border-radius:8px;padding:10px 14px;cursor:pointer}
+.choose,#download{background:#9ff4d2;color:#122b2b;border-color:#9ff4d2}button:disabled{opacity:.45;cursor:default}
+.choice{position:absolute;opacity:0;width:1px}.choice:focus+.choose{outline:2px solid white;outline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid #31435a;margin:0;background:#162237;border-radius:14px;overflow:hidden}
+figcaption{padding:14px 16px;font-weight:650}.stage{background:#0b1320;min-height:150px;display:grid;place-items:center}
+canvas{display:block;width:100%;height:auto;touch-action:none}canvas[hidden]{display:none}
+#left{cursor:crosshair}#status{min-height:1.5em;margin:0 0 14px}#regions{padding:0;display:flex;gap:8px;flex-wrap:wrap;list-style:none}#regions button{font-size:13px;padding:5px 8px}
+@media(max-width:660px){.grid{grid-template-columns:1fr}main{padding:24px 16px}header{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Periksa Foto</h1><p>Temukan dan tutup label pengiriman atau kartu identitas sebelum berbagi foto.</p></div><span id="model"></span></header>
+<div class="toolbar">
+<input class="choice" type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<label class="choose" for="file">Buka foto</label>
+<button id="detect" disabled>Deteksi dokumen</button>
+<button id="download" disabled>Simpan PNG</button>
+</div>
+<p id="status" role="status">Pilih foto JPEG, PNG, atau WebP untuk memulai.</p>
+<div class="grid">
+<figure class="card"><figcaption>Foto dan area deteksi</figcaption><div class="stage"><canvas id="left" hidden></canvas></div></figure>
+<figure class="card"><figcaption>Pratinjau hasil</figcaption><div class="stage"><canvas id="right" hidden></canvas></div></figure>
+</div>
+<ul id="regions" aria-label="Area yang ditutup"></ul>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const left = el('left'), right = el('right');
+const names = ['Label pengiriman', 'Kartu identitas'];
+const colors = ['#11e0ad', '#ffd075', '#75aaff'];
+let image, activeFile, sequence = 0, areas = [], start, drag, running = false;
+fetch('/config').then(r => r.json()).then(settings => {
+  el('model').textContent = 'YOLO26' + settings.model;
+});
+function draw() {
+  if (!image) return;
+  for (const canvas of [left, right]) {
+    canvas.width = image.width;
+    canvas.height = image.height;
+    canvas.hidden = false;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    for (const region of canvas === left && drag ? [...areas, {box: drag, class: 2}] : areas) {
+      const [x1,y1,x2,y2] = region.box;
+      if (canvas === right) {
+        ctx.fillStyle = '#0a0e14';
+        ctx.fillRect(Math.floor(x1)-6, Math.floor(y1)-6,
+                     Math.ceil(x2)-Math.floor(x1)+13, Math.ceil(y2)-Math.floor(y1)+13);
+      } else {
+        const size = Math.max(10, Math.round(image.width / 52));
+        ctx.font = 'bold ' + size + 'px system-ui';
+        ctx.lineWidth = Math.max(2, image.width / 360);
+        ctx.strokeStyle = ctx.fillStyle = colors[region.class];
+        ctx.strokeRect(x1, y1, x2-x1, y2-y1);
+        const label = region.class === 2 ? 'Area manual' :
+          names[region.class] + ' ' + Math.round(region.confidence*100) + '%';
+        const y = Math.max(0, y1-size-6);
+        ctx.fillRect(x1, y, ctx.measureText(label).width+10, size+6);
+        ctx.fillStyle = '#0a0e14';
+        ctx.fillText(label, x1+5, y+size);
+      }
+    }
+  }
+  el('download').disabled = running || areas.length === 0;
+}
+function list() {
+  el('regions').replaceChildren(...areas.map((area, index) => {
+    const li = document.createElement('li'), button = document.createElement('button');
+    button.textContent = (names[area.class] || 'Area manual') + ' · Hapus';
+    button.onclick = () => { areas.splice(index, 1); list(); draw(); };
+    li.append(button);
+    return li;
+  }));
+}
+el('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const current = ++sequence;
+  if (image) image.close();
+  running = false; image = null; activeFile = null; areas = []; start = drag = null; list();
+  left.hidden = right.hidden = true;
+  el('download').disabled = el('detect').disabled = true;
+  el('status').textContent = 'Membuka foto…';
+  if (file.size > 12*1024*1024 || !['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    el('status').textContent = 'Pilih foto JPEG, PNG, atau WebP maksimal 12 MB.';
+    return;
+  }
+  try {
+    const bitmap = await createImageBitmap(file);
+    if (current !== sequence) { bitmap.close(); return; }
+    if (bitmap.width * bitmap.height > 20000000) {
+      bitmap.close(); el('status').textContent = 'Resolusi maksimal 20 megapiksel.'; return;
+    }
+    image = bitmap; activeFile = file; draw();
+    el('detect').disabled = false;
+    el('status').textContent = 'Jalankan deteksi, atau tarik kotak pada foto untuk menambah area secara manual.';
+  } catch (error) {
+    if (current === sequence) el('status').textContent = 'Foto tidak dapat dibuka.';
+  }
+};
+el('detect').onclick = async () => {
+  const current = sequence;
+  running = true; el('detect').disabled = el('download').disabled = true;
+  el('status').textContent = 'Model sedang memeriksa foto…';
+  try {
+    const response = await fetch('/detect', {method: 'POST', body: activeFile});
+    const result = await response.json();
+    if (current !== sequence) return;
+    if (!response.ok) throw new Error(result.error);
+    if (result.width !== image.width || result.height !== image.height) throw new Error('Orientasi foto tidak konsisten. Gunakan penyamaran manual.');
+    areas = [...result.detections, ...areas.filter(area => area.class === 2)];
+    el('status').textContent = result.detections.length ?
+      result.detections.length + ' dokumen terdeteksi. Tinjau area dan tarik kotak untuk menambahkan bagian yang terlewat.' :
+      'Model tidak menemukan dokumen. Periksa foto dan tandai area sensitif secara manual.';
+    list();
+  } catch (error) {
+    if (current === sequence) el('status').textContent = error.message;
+  } finally {
+    if (current === sequence) { running = false; el('detect').disabled = false; draw(); }
+  }
+};
+function point(event) {
+  const rect = left.getBoundingClientRect();
+  return [Math.max(0, Math.min(left.width, (event.clientX-rect.left)*left.width/rect.width)),
+          Math.max(0, Math.min(left.height, (event.clientY-rect.top)*left.height/rect.height))];
+}
+left.onpointerdown = event => { start = point(event); left.setPointerCapture(event.pointerId); };
+left.onpointermove = event => {
+  if (!start) return;
+  const [x,y] = point(event);
+  drag = [Math.min(x,start[0]), Math.min(y,start[1]), Math.max(x,start[0]), Math.max(y,start[1])];
+  draw();
+};
+left.onpointerup = () => {
+  if (drag && drag[2]-drag[0] > 3 && drag[3]-drag[1] > 3) areas.push({box: drag, class: 2});
+  start = drag = null; list(); draw();
+};
+left.onpointercancel = () => { start = drag = null; draw(); };
+el('download').onclick = () => right.toBlob(blob => {
+  if (!blob) return;
+  const url = URL.createObjectURL(blob), anchor = document.createElement('a');
+  anchor.href = url; anchor.download = 'foto-disamarkan.png'; anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}, 'image/png');
+</script>
+</body>
+</html>
