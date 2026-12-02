@@ -29,6 +29,8 @@ canvas{display:block;width:100%;height:auto;touch-action:none}canvas[hidden]{dis
 <button id="detect" disabled>Deteksi dokumen</button>
 <button id="download" disabled>Simpan PNG</button>
 </div>
+<p>1. Buka foto &nbsp; 2. Deteksi dokumen &nbsp; 3. Koreksi kotak &nbsp; 4. Simpan PNG</p>
+<p>Tarik pada foto kiri untuk menambah kotak penutup. Gunakan tombol Hapus di bawah untuk membuang kotak yang keliru. Pratinjau kanan menunjukkan hasil yang akan disimpan. Periksa seluruh foto sebelum membagikannya.</p>
 <p id="status" role="status">Pilih foto JPEG, PNG, atau WebP untuk memulai.</p>
 <div class="grid">
 <figure class="card"><figcaption>Foto dan area deteksi</figcaption><div class="stage"><canvas id="left" hidden></canvas></div></figure>
@@ -79,7 +81,7 @@ function draw() {
 function list() {
   el('regions').replaceChildren(...areas.map((area, index) => {
     const li = document.createElement('li'), button = document.createElement('button');
-    button.textContent = (names[area.class] || 'Area manual') + ' · Hapus';
+    button.textContent = (index + 1) + '. ' + (names[area.class] || 'Area manual') + ' · Hapus';
     button.onclick = () => { areas.splice(index, 1); list(); draw(); };
     li.append(button);
     return li;
@@ -137,7 +139,7 @@ function point(event) {
   return [Math.max(0, Math.min(left.width, (event.clientX-rect.left)*left.width/rect.width)),
           Math.max(0, Math.min(left.height, (event.clientY-rect.top)*left.height/rect.height))];
 }
-left.onpointerdown = event => { start = point(event); left.setPointerCapture(event.pointerId); };
+left.onpointerdown = event => { drag = null; start = point(event); left.setPointerCapture(event.pointerId); };
 left.onpointermove = event => {
   if (!start) return;
   const [x,y] = point(event);

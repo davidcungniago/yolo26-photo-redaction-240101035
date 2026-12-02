@@ -2,6 +2,7 @@
 import csv
 import json
 import sys
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,8 +26,15 @@ GREEN = "#137465"
 GRAY = "#465870"
 PAPER = "#f5f8fc"
 LEFT, WIDTH = 50, W-100
-for name,suffix in [("Deja",""), ("DejaBold","-Bold")]:
-    pdfmetrics.registerFont(TTFont(name, f"/usr/share/fonts/truetype/dejavu/DejaVuSans{suffix}.ttf"))
+font_dirs = [Path(os.environ.get("PERIKSA_FONT_DIR", "/usr/share/fonts/truetype/dejavu")),
+             Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"]
+for name, choices in [("Deja", ("DejaVuSans.ttf", "arial.ttf")),
+                      ("DejaBold", ("DejaVuSans-Bold.ttf", "arialbd.ttf"))]:
+    font_path = next((directory / filename for directory in font_dirs for filename in choices
+                      if (directory / filename).is_file()), None)
+    if font_path is None:
+        raise SystemExit("Install DejaVu Sans or set PERIKSA_FONT_DIR to its font directory.")
+    pdfmetrics.registerFont(TTFont(name, str(font_path)))
 pdfmetrics.registerFontFamily("Deja", normal="Deja", bold="DejaBold")
 p = canvas.Canvas(str(OUT), pagesize=A4)
 p.setTitle("Deteksi Informasi Pribadi pada Foto dengan YOLO26")
