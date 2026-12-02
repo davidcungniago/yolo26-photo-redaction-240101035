@@ -21,3 +21,4 @@ credentials*
 .local-git/
 .test-deps/
 .clean-check/
+.playwright-mcp/
