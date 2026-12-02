@@ -1,0 +1,168 @@
+{
+  "input_size": [
+    224,
+    224
+  ],
+  "rect": false,
+  "device": "cpu",
+  "annotation_sha256": "dac4baffbe42ff6b351975c7e14342df7dd9741488568b4494d14ad11957e5b4",
+  "synthetic_metrics_sha256": "bb9b0d960c1a6cc81c4f8aa812d8de17d15b2eb232eed92a2cfe37b338076b05",
+  "matching_iou": 0.5,
+  "coverage_threshold": 0.98,
+  "redaction_margin_pixels": 6,
+  "notes": "One target per class and four negatives. Raw/derived photos stay local. Null predictions mean not run, not zero detections.",
+  "checkpoint": "runs\\s\\weights\\best.pt",
+  "checkpoint_sha256": "5fde1af3fd677fb9b74b65ab2d02ddae0c25072ffe5b588403ddcc661f48b028",
+  "confidence_threshold": 0.5,
+  "status": "blocked",
+  "blocker": "ModuleNotFoundError: No module named 'torch'",
+  "images_evaluated": 0,
+  "totals": {
+    "tp": null,
+    "fn": null,
+    "fp": null,
+    "covered": null
+  },
+  "images": [
+    {
+      "filename": "01_kartu_identitas.jpg",
+      "expected_class": "kartu_identitas",
+      "scene": "Kartu fiktif MIDV-2020 dipegang, sudut miring",
+      "credit": "Bulatov et al., MIDV-2020",
+      "source": "https://hengxyz.github.io/datasets/",
+      "usage": "Pratinjau publik untuk uji lokal; cek syarat sumber sebelum publikasi",
+      "sha256": "2b97ed34dd43a49d164030c9f4c88c9d2839b9c0ea56a33de06f71c1fe452804",
+      "width": 2268,
+      "height": 4032,
+      "actual": [
+        {
+          "class": 1,
+          "box": [
+            436,
+            1605,
+            2175,
+            2645
+          ]
+        }
+      ],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    },
+    {
+      "filename": "02_label_pengiriman.jpg",
+      "expected_class": "label_pengiriman",
+      "scene": "Label di atas paket, sebagian tertutup tangan",
+      "credit": "Meanwell Packaging (meanwell-packaging.co.uk)",
+      "source": "https://commons.wikimedia.org/wiki/File:Sticking_a_label_onto_a_parcel_for_shipping.jpg",
+      "usage": "CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "54259b67c7e220b503d51dbfc655607631a4c7e1f17ee900e9a24ba99bd33c1f",
+      "width": 4000,
+      "height": 2667,
+      "actual": [
+        {
+          "class": 0,
+          "box": [
+            1120,
+            936,
+            2516,
+            1092
+          ]
+        }
+      ],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    },
+    {
+      "filename": "03_kardus_tertutup.jpg",
+      "expected_class": "none",
+      "scene": "Kardus polos tertutup",
+      "credit": "HireAHelper",
+      "source": "https://commons.wikimedia.org/wiki/File:Large_Cardboard_Moving_Box_Taped_Closed_(32067345357).jpg",
+      "usage": "CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "165e43fe7a3e26d9333d1c0b5319e3831d49cb66035a43923ea786ddcc81fd5a",
+      "width": 960,
+      "height": 640,
+      "actual": [],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    },
+    {
+      "filename": "04_kardus_terbuka.jpg",
+      "expected_class": "none",
+      "scene": "Kardus polos terbuka",
+      "credit": "HireAHelper",
+      "source": "https://commons.wikimedia.org/wiki/File:Open_Cardboard_Moving_Box_(32067347137).jpg",
+      "usage": "CC BY 2.0 https://creativecommons.org/licenses/by/2.0/",
+      "sha256": "f689532c02d161d082b7e929c182a72f66b9bb87285b3154d61d0c24edcd0fef",
+      "width": 960,
+      "height": 640,
+      "actual": [],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    },
+    {
+      "filename": "05_kotak_produk.jpg",
+      "expected_class": "none",
+      "scene": "Kemasan produk bercetak",
+      "credit": "Siarhei V",
+      "source": "https://commons.wikimedia.org/wiki/File:Flipper_Zero_WiFi_Developer_Board_retail_packaging_box.jpg",
+      "usage": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "sha256": "10c51ccd075d4972652cedb38f4e66b2f50f10ab925c767a206711fdf1b780c2",
+      "width": 960,
+      "height": 701,
+      "actual": [],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    },
+    {
+      "filename": "06_kotak_arsip.jpg",
+      "expected_class": "none",
+      "scene": "Kotak kartu arsip fisik dengan tulisan merek",
+      "credit": "ArnoldReinhold",
+      "source": "https://commons.wikimedia.org/wiki/File:IBM_card_box_closed.agr.jpg",
+      "usage": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "69cac9e00513cde3e4b1dde298207fd7407b911d88f5a834b42a3b4fecebffa2",
+      "width": 960,
+      "height": 1280,
+      "actual": [],
+      "status": "blocked",
+      "predicted": null,
+      "tp": null,
+      "fn": null,
+      "fp": null,
+      "covered": null,
+      "target_coverage": null,
+      "blocker": "ModuleNotFoundError: No module named 'torch'"
+    }
+  ]
+}

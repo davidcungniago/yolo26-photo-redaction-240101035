@@ -68,11 +68,11 @@ def main():
     parser.add_argument("--variant", choices=("n", "s"))
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
-    report = json.loads((ROOT / "evidence/metrics.json").read_text())
+    report = json.loads((ROOT / "config/app.json").read_text())
     variant = args.variant or report["selected"]
     torch.set_num_threads(1)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
-        server.model = YOLO(ROOT / f"runs/{variant}/weights/best.pt")
+        server.model = YOLO(ROOT / f"adaptation/runs/{variant}/weights/best.pt")
         server.variant = variant
         server.threshold = report["models"][variant]["threshold"]
         server.device = args.device

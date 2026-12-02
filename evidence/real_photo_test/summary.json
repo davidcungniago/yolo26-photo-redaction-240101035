@@ -1,0 +1,44 @@
+{
+  "input_size": [
+    224,
+    224
+  ],
+  "rect": false,
+  "device": "cpu",
+  "annotation_sha256": "dac4baffbe42ff6b351975c7e14342df7dd9741488568b4494d14ad11957e5b4",
+  "synthetic_metrics_sha256": "bb9b0d960c1a6cc81c4f8aa812d8de17d15b2eb232eed92a2cfe37b338076b05",
+  "matching_iou": 0.5,
+  "coverage_threshold": 0.98,
+  "redaction_margin_pixels": 6,
+  "notes": "One target per class and four negatives. Raw/derived photos stay local. Null predictions mean not run, not zero detections.",
+  "models": {
+    "n": {
+      "checkpoint": "runs\\n\\weights\\best.pt",
+      "checkpoint_sha256": "8071b8e20f6504c259f459d763da8cff59c9f0e5239aa7f010c5a3d183beb725",
+      "confidence_threshold": 0.5,
+      "status": "blocked",
+      "blocker": "ModuleNotFoundError: No module named 'torch'",
+      "images_evaluated": 0,
+      "totals": {
+        "tp": null,
+        "fn": null,
+        "fp": null,
+        "covered": null
+      }
+    },
+    "s": {
+      "checkpoint": "runs\\s\\weights\\best.pt",
+      "checkpoint_sha256": "5fde1af3fd677fb9b74b65ab2d02ddae0c25072ffe5b588403ddcc661f48b028",
+      "confidence_threshold": 0.5,
+      "status": "blocked",
+      "blocker": "ModuleNotFoundError: No module named 'torch'",
+      "images_evaluated": 0,
+      "totals": {
+        "tp": null,
+        "fn": null,
+        "fp": null,
+        "covered": null
+      }
+    }
+  }
+}

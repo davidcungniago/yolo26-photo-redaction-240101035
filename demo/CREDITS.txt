@@ -1,0 +1,15 @@
+﻿Camera demonstration image: camera_label_preview.jpg
+Photo: Meanwell Packaging (meanwell-packaging.co.uk)
+Source: https://commons.wikimedia.org/wiki/File:Sticking_a_label_onto_a_parcel_for_shipping.jpg
+Licence: CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+Modification: resized to 1000 x 667; JPEG re-encoded for the demonstration.
+This preview is not the full-resolution image used for the recorded pilot.
+
+AI-generated demonstration: adaptation/data/images/test/holdout_01.jpg
+Fictitious photorealistic sample supplied for this assignment in the adaptation
+package; derived from adaptation/sheets/holdout.png. Label every use
+AI-GENERATED, NOT A CAMERA PHOTO. The input and measured detection/redaction
+outputs are included in the supplied package.
+
+The MIDV ID-card camera image is excluded from public demo assets. All original
+camera pilot credits/usage notes remain in evidence/real_photo_test/manifest.csv.

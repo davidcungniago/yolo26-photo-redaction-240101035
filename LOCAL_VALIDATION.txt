@@ -1,54 +1,57 @@
-﻿Local review and validation — 2026-12-02
+﻿Final adaptation integration validation — 2026-12-02
 
-Base commit: 3d677b9942892cf88f70cc914a336d60b0c9d949
-Reviewed against the requirements provided in the conversation. The original
-assignment handout/rubric was not available in the project folder.
+Base history: 6338519d6b8544ea8e5159f7b3594beb5c0bcc36, descending from
+3d677b9942892cf88f70cc914a336d60b0c9d949. Prior uncommitted camera-pilot
+preparation retained as historical records. No retraining or push performed.
 
-Coverage review
-- Identity, task calculation and purpose: README and report.py.
-- Dataset source, annotation, splits and limitations: README, report.py,
-  dataset.py, data/dataset.yaml and data/manifest.csv.
-- Two model variants, training configs/logs, measured comparison, selection,
-  error analysis and references: report.py, runs/ and evidence/.
-- Runnable application, synthetic demo inputs, manual correction, preview
-  and PNG export: app.py, index.html, redact.py and evidence/examples/.
-- Report is supplied as its six-page source generator; PDF rendering is
-  documented but could not be completed in this runtime (see below).
+Integrated source: extracted Periksa_Foto_Adaptasi_YOLO26/periksa-foto-adaptasi.
+The raw ZIP was not present; its extracted contents were used. Trained adapted
+checkpoint hashes matched the supplied adaptation/SHA256SUMS.txt before use.
+Original data/, runs/, weights/, evidence/metrics.json, test prediction files
+and original examples were preserved. Adaptation lives under adaptation/.
+Canonical imported adaptation measurements: evidence/results.json (byte-exact).
 
-PASS — clean clone of the polished application commit into .clean-check/polished.
-PASS — four model SHA256 hashes against SHA256SUMS.txt in that clone.
-PASS — all Python sources parse using Python 3.13.2 (syntax check only).
-PASS — README precision, recall, mAP50, mAP50-95 and mean latency exactly
-       match metrics.json, with no rounding in the table.
-PASS — each model has 100 test records; summed TP/FN/FP/coverage agree with
-       metrics.json; selected model remains s.
-PASS — relative README example/image links resolve in the clean clone.
-PASS — dataset, checkpoint, training log, checksum and evidence contents
-       unchanged from the base commit. No training or evaluation rerun.
-PASS — browser UI from clean-clone index.html opened s_demo_input.jpg,
-       added a manual box by mouse drag, previewed solid RGBA [10,14,20,255],
-       emitted the foto-disamarkan.png download, removed the box, and
-       disabled export when no boxes remained. This tested the actual
-       browser file/drag/canvas/download handlers in isolation, without
-       the inference server. /config could not load in the isolated page.
+App configuration: config/app.json selects adapted s, confidence 0.5; n is
+available using --variant n. Both use 224 input and adapted checkpoints.
+Automatic padding matches the supplied adaptation's 10%-of-long-side rule,
+rounded to an integer and minimum six pixels. Manual padding stays six pixels.
 
-BLOCKED — app.py startup: ModuleNotFoundError: No module named 'torch'.
-          Ultralytics is also absent. Model loading, POST /detect and
-          end-to-end detection on the demo could not be tested.
-BLOCKED — PDF report generation/rendering: ReportLab is absent. The old
-          Linux-only font path was replaced with Windows Arial / DejaVu
-          discovery and a PERIKSA_FONT_DIR override, but PDF layout remains
-          unverified. requirements-report.txt pins the rendering dependency.
-BLOCKED — dependency installation: pip could not retrieve packages from its
-          configured index (no candidate distributions returned). Earlier
-          network probes in this session also failed. Python 3.12's registered
-          WindowsApps executable was inaccessible; syntax/browser checks used
-          the accessible Python 3.13 interpreter and browser instead.
+PASS: original four and adapted two model hashes; imported evidence totals,
+per-image counts, and preserved original benchmark files.
+PASS: Python syntax for root and adaptation sources; README artifact links.
+PASS: final app HTML in browser, AI-generated photo upload, displayed adapted-s
+badge, archived-prediction response handling, automatic adaptive mask preview,
+PNG download and decoding; pixel comparison against expected solid mask.
+PASS: camera-preview upload, empty-detection response handling, no-target
+message, manual box drag, preview/export, deletion and disabled export after
+removal. The manual exported label-area pixel is solid [10,14,20].
 
-To finish runtime verification on a machine with Python 3.12 and package access:
-follow README quick start, open the demo image, click Deteksi dokumen, review
-and manually correct boxes, export PNG, then generate the report and inspect
-all six PDF pages. Run evaluation only in a separate clone, as documented.
+IMPORTANT: browser /config and /detect calls were mocked using archived values
+for workflow testing. This was evidence replay, not checkpoint inference.
+The resized camera preview is not the full-resolution benchmark image.
 
-No push performed. Git metadata for this working folder is .local-git;
-use git --git-dir=.local-git --work-tree=. for status/log/push commands.
+BLOCKED: actual app startup/inference: ModuleNotFoundError: No module named
+ 'torch'. Ultralytics is also missing in the accessible Python 3.13 runtime.
+The Python 3.12 WindowsApps executable was inaccessible earlier in this session.
+Package installation could not retrieve pinned distributions in this environment.
+Thus actual adapted model loading, fresh live predictions, localhost server
+end-to-end operation and live demo recording could not be verified here.
+
+Report: docs/Periksa_Foto_Final_Report.pdf generated with Chromium's print-to-PDF
+because ReportLab is unavailable. Six PDF page objects verified. All six source
+pages were captured in print media, visually inspected as a contact sheet;
+revised metric-table pages were inspected at full size. Content stays above
+footers. A separate Poppler/PDF rasterization tool was unavailable, so PDF
+raster QA was not performed. HTML source and build_submission_docs.py included.
+
+README, report and demo distinguish original synthetic metrics, generated
+holdout and reused camera pilot. Imported adapted s: generated TP6/FN0/FP0,
+camera TP1/FN1/FP1; adaptive coverage 6/6 and 1/2 vs fixed coverage 2/6 and 0/2.
+Margin exploration after inspection and small-sample limits are explicit.
+Camera-label demo uses a resized Meanwell Packaging photograph under CC BY 2.0,
+with credit/source/licence/modification in demo/CREDITS.txt. No MIDV camera ID
+image is published. Supplied AI-generated scenes are explicitly labeled.
+
+Demo deliverable: demo/DEMO.md, a 2:40 narration/action plan. No completed video
+is claimed. It requires a live model runtime for the automatic sequence, or
+explicitly labeled archived-evidence replay; never present replay as inference.

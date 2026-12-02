@@ -1,0 +1,7 @@
+filename,expected_class,scene,credit,source,usage
+01_kartu_identitas.jpg,kartu_identitas,"Kartu fiktif MIDV-2020 dipegang, sudut miring","Bulatov et al., MIDV-2020",https://hengxyz.github.io/datasets/,Pratinjau publik untuk uji lokal; cek syarat sumber sebelum publikasi
+02_label_pengiriman.jpg,label_pengiriman,"Label di atas paket, sebagian tertutup tangan",Meanwell Packaging (meanwell-packaging.co.uk),https://commons.wikimedia.org/wiki/File:Sticking_a_label_onto_a_parcel_for_shipping.jpg,CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+03_kardus_tertutup.jpg,none,Kardus polos tertutup,HireAHelper,https://commons.wikimedia.org/wiki/File:Large_Cardboard_Moving_Box_Taped_Closed_(32067345357).jpg,CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+04_kardus_terbuka.jpg,none,Kardus polos terbuka,HireAHelper,https://commons.wikimedia.org/wiki/File:Open_Cardboard_Moving_Box_(32067347137).jpg,CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+05_kotak_produk.jpg,none,Kemasan produk bercetak,Siarhei V,https://commons.wikimedia.org/wiki/File:Flipper_Zero_WiFi_Developer_Board_retail_packaging_box.jpg,CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+06_kotak_arsip.jpg,none,Kotak kartu arsip fisik dengan tulisan merek,ArnoldReinhold,https://commons.wikimedia.org/wiki/File:IBM_card_box_closed.agr.jpg,CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

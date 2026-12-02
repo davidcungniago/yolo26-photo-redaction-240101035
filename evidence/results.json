@@ -1,0 +1,1142 @@
+{
+  "confidence": 0.5,
+  "input": 224,
+  "normalization": "same default redact.predict for all",
+  "sets": {
+    "generated_holdout": {
+      "baseline_n": {
+        "count": 6,
+        "tp": 0,
+        "fn": 6,
+        "fp": 4,
+        "covered": 1,
+        "padded_covered": 1,
+        "mean_ms": 12.43784833332029,
+        "images": [
+          {
+            "name": "holdout_01.jpg",
+            "target": [
+              0,
+              [
+                96.00000000000003,
+                88.2162162162162,
+                312.64864864864865,
+                273.72972972972974
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 13.315359999978682,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_02.jpg",
+            "target": [
+              0,
+              [
+                171.24324324324323,
+                84.32432432432434,
+                260.7567567567568,
+                199.7837837837838
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  168.14,
+                  88.91,
+                  255.83,
+                  203.02
+                ],
+                "class": 1,
+                "confidence": 0.766490638256073
+              },
+              {
+                "box": [
+                  35.48,
+                  3.19,
+                  70.89,
+                  25.89
+                ],
+                "class": 1,
+                "confidence": 0.7200978994369507
+              },
+              {
+                "box": [
+                  26.67,
+                  139.72,
+                  72.96,
+                  175.75
+                ],
+                "class": 0,
+                "confidence": 0.5181788206100464
+              },
+              {
+                "box": [
+                  29.23,
+                  0.61,
+                  60.5,
+                  18.36
+                ],
+                "class": 1,
+                "confidence": 0.5110428333282471
+              }
+            ],
+            "latency_ms": 12.729519000004075,
+            "tp": 0,
+            "fn": 1,
+            "fp": 4,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_03.jpg",
+            "target": [
+              0,
+              [
+                101.18918918918922,
+                88.2162162162162,
+                295.78378378378386,
+                265.94594594594594
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 11.215035000077478,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_04.jpg",
+            "target": [
+              1,
+              [
+                60.97297297297299,
+                118.05405405405406,
+                338.5945945945946,
+                286.7027027027027
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 12.025277000248025,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_05.jpg",
+            "target": [
+              1,
+              [
+                66.16216216216213,
+                107.67567567567566,
+                348.97297297297297,
+                282.81081081081084
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 11.655394999706914,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_06.jpg",
+            "target": [
+              1,
+              [
+                50.59459459459459,
+                118.05405405405409,
+                354.1621621621622,
+                312.64864864864865
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 13.686503999906563,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          }
+        ]
+      },
+      "adapted_n": {
+        "count": 6,
+        "tp": 5,
+        "fn": 1,
+        "fp": 0,
+        "covered": 4,
+        "padded_covered": 5,
+        "mean_ms": 11.647367833347744,
+        "images": [
+          {
+            "name": "holdout_01.jpg",
+            "target": [
+              0,
+              [
+                96.00000000000003,
+                88.2162162162162,
+                312.64864864864865,
+                273.72972972972974
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  87.1,
+                  93.14,
+                  342.66,
+                  278.59
+                ],
+                "class": 0,
+                "confidence": 0.7386618852615356
+              }
+            ],
+            "latency_ms": 11.507350000101724,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_02.jpg",
+            "target": [
+              0,
+              [
+                171.24324324324323,
+                84.32432432432434,
+                260.7567567567568,
+                199.7837837837838
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 11.017515000276035,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_03.jpg",
+            "target": [
+              0,
+              [
+                101.18918918918922,
+                88.2162162162162,
+                295.78378378378386,
+                265.94594594594594
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  91.24,
+                  90.29,
+                  301.11,
+                  255.55
+                ],
+                "class": 0,
+                "confidence": 0.717631459236145
+              }
+            ],
+            "latency_ms": 11.148563999995531,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9776536312849162,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_04.jpg",
+            "target": [
+              1,
+              [
+                60.97297297297299,
+                118.05405405405406,
+                338.5945945945946,
+                286.7027027027027
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  52.06,
+                  123.62,
+                  339.6,
+                  288.97
+                ],
+                "class": 1,
+                "confidence": 0.9035874009132385
+              }
+            ],
+            "latency_ms": 11.749377999876742,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_05.jpg",
+            "target": [
+              1,
+              [
+                66.16216216216213,
+                107.67567567567566,
+                348.97297297297297,
+                282.81081081081084
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  55.96,
+                  108.44,
+                  362.83,
+                  295.06
+                ],
+                "class": 1,
+                "confidence": 0.7205300331115723
+              }
+            ],
+            "latency_ms": 13.041433000125835,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_06.jpg",
+            "target": [
+              1,
+              [
+                50.59459459459459,
+                118.05405405405409,
+                354.1621621621622,
+                312.64864864864865
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  37.53,
+                  116.56,
+                  365.8,
+                  320.44
+                ],
+                "class": 1,
+                "confidence": 0.944755494594574
+              }
+            ],
+            "latency_ms": 11.419966999710596,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          }
+        ]
+      },
+      "baseline_s": {
+        "count": 6,
+        "tp": 0,
+        "fn": 6,
+        "fp": 2,
+        "covered": 0,
+        "padded_covered": 0,
+        "mean_ms": 24.764418166644948,
+        "images": [
+          {
+            "name": "holdout_01.jpg",
+            "target": [
+              0,
+              [
+                96.00000000000003,
+                88.2162162162162,
+                312.64864864864865,
+                273.72972972972974
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 21.319743000276503,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_02.jpg",
+            "target": [
+              0,
+              [
+                171.24324324324323,
+                84.32432432432434,
+                260.7567567567568,
+                199.7837837837838
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 20.60417399979997,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_03.jpg",
+            "target": [
+              0,
+              [
+                101.18918918918922,
+                88.2162162162162,
+                295.78378378378386,
+                265.94594594594594
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 20.29666599992197,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_04.jpg",
+            "target": [
+              1,
+              [
+                60.97297297297299,
+                118.05405405405406,
+                338.5945945945946,
+                286.7027027027027
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 24.936958000125742,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "holdout_05.jpg",
+            "target": [
+              1,
+              [
+                66.16216216216213,
+                107.67567567567566,
+                348.97297297297297,
+                282.81081081081084
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  91.59,
+                  170.03,
+                  162.39,
+                  254.84
+                ],
+                "class": 1,
+                "confidence": 0.7080393433570862
+              },
+              {
+                "box": [
+                  108.19,
+                  112.65,
+                  352.22,
+                  281.46
+                ],
+                "class": 0,
+                "confidence": 0.6713886260986328
+              }
+            ],
+            "latency_ms": 39.69370400000116,
+            "tp": 0,
+            "fn": 1,
+            "fp": 2,
+            "covered": 0,
+            "coverage_fraction": 0.906381793586377,
+            "padded_coverage": 0.938648842205777
+          },
+          {
+            "name": "holdout_06.jpg",
+            "target": [
+              1,
+              [
+                50.59459459459459,
+                118.05405405405409,
+                354.1621621621622,
+                312.64864864864865
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 21.735263999744348,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          }
+        ]
+      },
+      "adapted_s": {
+        "count": 6,
+        "tp": 6,
+        "fn": 0,
+        "fp": 0,
+        "covered": 2,
+        "padded_covered": 6,
+        "mean_ms": 22.51926349989238,
+        "images": [
+          {
+            "name": "holdout_01.jpg",
+            "target": [
+              0,
+              [
+                96.00000000000003,
+                88.2162162162162,
+                312.64864864864865,
+                273.72972972972974
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  91.1,
+                  101.28,
+                  307.59,
+                  260.57
+                ],
+                "class": 0,
+                "confidence": 0.7189639210700989
+              }
+            ],
+            "latency_ms": 18.645115999788686,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9251336898395722,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_02.jpg",
+            "target": [
+              0,
+              [
+                171.24324324324323,
+                84.32432432432434,
+                260.7567567567568,
+                199.7837837837838
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  169.73,
+                  87.55,
+                  258.55,
+                  190.95
+                ],
+                "class": 0,
+                "confidence": 0.5045789480209351
+              }
+            ],
+            "latency_ms": 20.19638000001578,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9743589743589743,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_03.jpg",
+            "target": [
+              0,
+              [
+                101.18918918918922,
+                88.2162162162162,
+                295.78378378378386,
+                265.94594594594594
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  86.83,
+                  95.96,
+                  286.02,
+                  247.5
+                ],
+                "class": 0,
+                "confidence": 0.5678507685661316
+              }
+            ],
+            "latency_ms": 21.071310000024823,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9131797970584882,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_04.jpg",
+            "target": [
+              1,
+              [
+                60.97297297297299,
+                118.05405405405406,
+                338.5945945945946,
+                286.7027027027027
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  38.6,
+                  120.19,
+                  333.01,
+                  296.16
+                ],
+                "class": 1,
+                "confidence": 0.8688048720359802
+              }
+            ],
+            "latency_ms": 21.266435999677924,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_05.jpg",
+            "target": [
+              1,
+              [
+                66.16216216216213,
+                107.67567567567566,
+                348.97297297297297,
+                282.81081081081084
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  55.85,
+                  107.52,
+                  348.62,
+                  288.66
+                ],
+                "class": 1,
+                "confidence": 0.8599817156791687
+              }
+            ],
+            "latency_ms": 21.639058999880945,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 1,
+            "coverage_fraction": 1.0,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "holdout_06.jpg",
+            "target": [
+              1,
+              [
+                50.59459459459459,
+                118.05405405405409,
+                354.1621621621622,
+                312.64864864864865
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  51.6,
+                  121.15,
+                  341.46,
+                  317.84
+                ],
+                "class": 1,
+                "confidence": 0.7890531420707703
+              }
+            ],
+            "latency_ms": 32.29727999996612,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9771241830065359,
+            "padded_coverage": 1.0
+          }
+        ]
+      }
+    },
+    "real_pilot": {
+      "baseline_n": {
+        "count": 6,
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "covered": 0,
+        "padded_covered": 0,
+        "mean_ms": 15.29458466673835,
+        "images": [
+          {
+            "name": "01_kartu_identitas.jpg",
+            "target": [
+              1,
+              [
+                433.44,
+                1607.76,
+                2177.2799999999997,
+                2651.04
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 18.502408000131254,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "02_label_pengiriman.jpg",
+            "target": [
+              0,
+              [
+                1125.0,
+                920.6904315196998,
+                2520.0,
+                1100.825515947467
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 23.265500999968936,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "03_kardus_tertutup.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 15.153455000017857,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "04_kardus_terbuka.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 10.956362000342779,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "05_kotak_produk.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 11.852535999878455,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "06_kotak_arsip.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 12.037246000090818,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          }
+        ]
+      },
+      "adapted_n": {
+        "count": 6,
+        "tp": 0,
+        "fn": 2,
+        "fp": 1,
+        "covered": 0,
+        "padded_covered": 0,
+        "mean_ms": 15.249358833443694,
+        "images": [
+          {
+            "name": "01_kartu_identitas.jpg",
+            "target": [
+              1,
+              [
+                433.44,
+                1607.76,
+                2177.2799999999997,
+                2651.04
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 19.80877400001191,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "02_label_pengiriman.jpg",
+            "target": [
+              0,
+              [
+                1125.0,
+                920.6904315196998,
+                2520.0,
+                1100.825515947467
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 24.498316000062914,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "03_kardus_tertutup.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 11.053610000089975,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "04_kardus_terbuka.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 11.595264000334282,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "05_kotak_produk.jpg",
+            "target": null,
+            "detections": [
+              {
+                "box": [
+                  70.74,
+                  54.49,
+                  903.78,
+                  656.49
+                ],
+                "class": 1,
+                "confidence": 0.9202467799186707
+              }
+            ],
+            "latency_ms": 11.681024000154139,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "06_kotak_arsip.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 12.859165000008943,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          }
+        ]
+      },
+      "baseline_s": {
+        "count": 6,
+        "tp": 0,
+        "fn": 2,
+        "fp": 1,
+        "covered": 0,
+        "padded_covered": 0,
+        "mean_ms": 26.787592500113533,
+        "images": [
+          {
+            "name": "01_kartu_identitas.jpg",
+            "target": [
+              1,
+              [
+                433.44,
+                1607.76,
+                2177.2799999999997,
+                2651.04
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 29.324236000320525,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "02_label_pengiriman.jpg",
+            "target": [
+              0,
+              [
+                1125.0,
+                920.6904315196998,
+                2520.0,
+                1100.825515947467
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 29.387501000201155,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "03_kardus_tertutup.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 21.104998999817326,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "04_kardus_terbuka.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 21.583481000106985,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "05_kotak_produk.jpg",
+            "target": null,
+            "detections": [
+              {
+                "box": [
+                  233.61,
+                  405.14,
+                  384.32,
+                  500.3
+                ],
+                "class": 1,
+                "confidence": 0.9516063332557678
+              }
+            ],
+            "latency_ms": 21.209162000104698,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "06_kotak_arsip.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 38.11617600013051,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          }
+        ]
+      },
+      "adapted_s": {
+        "count": 6,
+        "tp": 1,
+        "fn": 1,
+        "fp": 1,
+        "covered": 0,
+        "padded_covered": 1,
+        "mean_ms": 26.583342666678316,
+        "images": [
+          {
+            "name": "01_kartu_identitas.jpg",
+            "target": [
+              1,
+              [
+                433.44,
+                1607.76,
+                2177.2799999999997,
+                2651.04
+              ]
+            ],
+            "detections": [
+              {
+                "box": [
+                  349.43,
+                  1523.59,
+                  2099.2,
+                  2701.39
+                ],
+                "class": 1,
+                "confidence": 0.8365297913551331
+              }
+            ],
+            "latency_ms": 30.412270999931934,
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.9587628865979382,
+            "padded_coverage": 1.0
+          },
+          {
+            "name": "02_label_pengiriman.jpg",
+            "target": [
+              0,
+              [
+                1125.0,
+                920.6904315196998,
+                2520.0,
+                1100.825515947467
+              ]
+            ],
+            "detections": [],
+            "latency_ms": 29.00125099995421,
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "covered": 0,
+            "coverage_fraction": 0.0,
+            "padded_coverage": 0.0
+          },
+          {
+            "name": "03_kardus_tertutup.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 23.553330000140704,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "04_kardus_terbuka.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 23.29995800027973,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "05_kotak_produk.jpg",
+            "target": null,
+            "detections": [
+              {
+                "box": [
+                  69.74,
+                  64.22,
+                  826.73,
+                  642.69
+                ],
+                "class": 1,
+                "confidence": 0.52952641248703
+              }
+            ],
+            "latency_ms": 21.49820499971611,
+            "tp": 0,
+            "fn": 0,
+            "fp": 1,
+            "covered": 0,
+            "padded_coverage": null
+          },
+          {
+            "name": "06_kotak_arsip.jpg",
+            "target": null,
+            "detections": [],
+            "latency_ms": 31.735041000047204,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "covered": 0,
+            "padded_coverage": null
+          }
+        ]
+      }
+    }
+  }
+}

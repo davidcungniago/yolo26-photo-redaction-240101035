@@ -1,0 +1,46 @@
+﻿Six-camera-photo pilot: BLOCKED, not a completed evaluation
+
+Manually inspected all six supplied images before inference. Frozen annotations
+are in annotations.json: two targets (one class each), four empty negatives.
+Coordinates are EXIF-oriented original pixel xyxy, origin at top-left:
+- 01_kartu_identitas.jpg: class 1, [436, 1605, 2175, 2645], size 2268 x 4032
+- 02_label_pengiriman.jpg: class 0, [1120, 936, 2516, 1092], size 4000 x 2667
+Full document extents are visually estimated. Occluded label boundaries are
+uncertain. Ground-truth box previews were visually reviewed after saving.
+Credits/source URLs/usage notes are retained verbatim in manifest.csv and JSON.
+
+Model    Input     Confidence  Images inferred  TP/FN/FP  Coverage
+YOLO26n  224x224   0.5         0 of 6           N/A       N/A
+YOLO26s  224x224   0.5         0 of 6           N/A       N/A
+
+Image                      Expected             YOLO26n      YOLO26s
+01_kartu_identitas.jpg      kartu_identitas      not run      not run
+02_label_pengiriman.jpg     label_pengiriman     not run      not run
+03_kardus_tertutup.jpg      none                 not run      not run
+04_kardus_terbuka.jpg       none                 not run      not run
+05_kotak_produk.jpg         none                 not run      not run
+06_kotak_arsip.jpg          none                 not run      not run
+
+Exact first blocker: ModuleNotFoundError: No module named 'torch'.
+Ultralytics is also missing from the accessible Python 3.13.2 installation.
+pip --target .test-deps --retries 0 --timeout 10 torch==2.7.1 ultralytics==8.4.225
+failed: Could not find a version that satisfies the requirement torch==2.7.1
+(from versions: none); No matching distribution found for torch==2.7.1.
+
+No predictions or confidence scores exist. Null results are not evidence of
+missed targets or zero false detections. No automatic-mask outputs were made.
+Only ground-truth previews exist in ignored local_outputs/; these are not
+model results. All images, including four negatives, have a record in each
+model result file. One target per class is only a pilot, not a reliable estimate.
+
+Verified: source-photo identities/hashes, dimensions, class mapping, all four
+weight checksums, fixed thresholds, annotation bounds, runner syntax, and
+matching/coverage logic on small constructed cases. Synthetic evidence and
+weights were not modified. No retraining, tuning, commit or push performed.
+
+To resume with dependencies installed (Python 3.12 recommended), run:
+python evaluate_real_photos.py
+The runner will replace blocked JSON files with measured results, retain all
+six records (including zero detections), and generate detection/redaction
+outputs locally. Update the README pilot paragraph and this status text after
+reviewing actual results. Keep photo derivatives local per usage instructions.

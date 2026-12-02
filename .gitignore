@@ -22,3 +22,7 @@ credentials*
 .test-deps/
 .clean-check/
 .playwright-mcp/
+/real_photo_test/
+/Foto_Nyata_Uji_YOLO26/
+/evidence/real_photo_test/local_outputs/
+/Periksa_Foto_Adaptasi_YOLO26/

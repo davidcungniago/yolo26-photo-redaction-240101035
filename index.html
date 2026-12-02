@@ -45,7 +45,7 @@ const names = ['Label pengiriman', 'Kartu identitas'];
 const colors = ['#11e0ad', '#ffd075', '#75aaff'];
 let image, activeFile, sequence = 0, areas = [], start, drag, running = false;
 fetch('/config').then(r => r.json()).then(settings => {
-  el('model').textContent = 'YOLO26' + settings.model;
+  el('model').textContent = 'YOLO26' + settings.model + ' · adaptasi';
 });
 function draw() {
   if (!image) return;
@@ -59,8 +59,11 @@ function draw() {
       const [x1,y1,x2,y2] = region.box;
       if (canvas === right) {
         ctx.fillStyle = '#0a0e14';
-        ctx.fillRect(Math.floor(x1)-6, Math.floor(y1)-6,
-                     Math.ceil(x2)-Math.floor(x1)+13, Math.ceil(y2)-Math.floor(y1)+13);
+        const margin = region.class === 2 ? 6 :
+          Math.max(6, Math.floor(.10*Math.max(x2-x1, y2-y1)+.5));
+        ctx.fillRect(Math.floor(x1)-margin, Math.floor(y1)-margin,
+                     Math.ceil(x2)-Math.floor(x1)+2*margin+1,
+                     Math.ceil(y2)-Math.floor(y1)+2*margin+1);
       } else {
         const size = Math.max(10, Math.round(image.width / 52));
         ctx.font = 'bold ' + size + 'px system-ui';
